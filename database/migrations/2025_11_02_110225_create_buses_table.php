@@ -9,19 +9,26 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('buses', function (Blueprint $table) {
-            $table->id('bus_id'); // Custom primary key name
-            
-            $table->unsignedBigInteger('driver_id')->nullable();
+            $table->id('bus_id');
+
+            $table->foreignId('driver_id')->nullable()
+                ->references('driver_id')->on('drivers')->onDelete('set null');
+
             $table->string('bus_number', 20)->unique();
             $table->integer('capacity')->default(40);
-            $table->unsignedBigInteger('route_id')->constrainted('routes', 'route_id')->onDelete('set null');
-            $table->unsignedBigInteger('type_id')->constrained('bus_types', 'type_id')->onDelete('set null');
-            
+
+            $table->foreignId('route_id')->nullable()
+                ->references('route_id')->on('routes')->onDelete('set null');
+
+            $table->foreignId('type_id')->nullable()
+                ->references('type_id')->on('bus_types')->onDelete('set null');
+
             $table->string('official_receipt_number', 50)->unique()->nullable();
             $table->string('certificate_of_registration', 50)->unique()->nullable();
-            $table->unsignedBigInteger('updated_by_admin_id')->nullable(); 
-            $table->timestamps(); // updated_at
+            $table->unsignedBigInteger('updated_by_admin_id')->nullable();
+            $table->timestamps();
         });
+
     }
 
     public function down(): void

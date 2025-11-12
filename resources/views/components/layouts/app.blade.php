@@ -6,23 +6,23 @@
     <title>Bus Schedule</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    
+
     <style>
         /* Custom CSS to ensure the background image covers the whole screen */
         .blurry-background {
             /* Using 'tagbiterminal.webp' from the public/images folder */
-            background-image: url('{{ asset('images/tagbiterminal.webp') }}'); 
-            
+            background-image: url('{{ asset('images/tagbiterminal.webp') }}');
+
             background-size: cover;
             background-position: center;
             background-attachment: fixed; /* Ensures the background stays put when scrolling */
         }
     </style>
-    
+
     @livewireStyles
 </head>
 <body class="blurry-background text-white min-h-screen">
-    
+
     <!-- Navigation Bar: Added blur effect -->
     <nav class="bg-gray-800/80 backdrop-blur-sm shadow-lg sticky top-0 z-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,7 +45,7 @@
     <main class="py-12 bg-gray-900/80 backdrop-blur-md min-h-[calc(100vh-64px)]">
         {{ $slot }}
     </main>
-    
+
     @livewireScripts
 </body>
 </html>

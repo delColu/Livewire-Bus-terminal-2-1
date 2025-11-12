@@ -15,6 +15,7 @@ return new class extends Migration
             $table->string('end_location', 100);
             $table->integer('distance_km');
             $table->decimal('base_fare', 10, 2); // Base fare as per ERD
+            $table->foreignId('fare_id')->constrained('fares', 'fare_id')->onDelete('cascade');
             $table->unsignedBigInteger('updated_by_admin_id')->nullable(); // Soft foreign key to admin_users
             $table->timestamps(); // updated_at
         });

@@ -9,8 +9,8 @@ class Schedule extends Model
 {
     use HasFactory;
 
-    // --- FIX: Explicitly set the table name --- 
-    protected $table = 'schedules'; 
+    // --- FIX: Explicitly set the table name ---
+    protected $table = 'schedules';
     // ------------------------------------------
 
     // Define the custom primary key
@@ -46,6 +46,6 @@ class Schedule extends Model
         return $this->belongsTo(Admin::class, 'updated_by_admin_id', 'admin_id');
     }
 
-    
+
 
 }
